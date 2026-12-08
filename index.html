@@ -4,93 +4,104 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Penjana Sebut Harga</title>
-<meta name="claude:search" content="Aplikasi untuk membuat sebut harga (quotation) dan muat turun sebagai PDF. Pengguna memilih satu daripada tiga template berlainan fon, warna dan susun atur, memasukkan logo, maklumat syarikat, bil kepada dan senarai item dengan harga dan kuantiti. Jumlah dikira automatik dan pratonton kertas A4 dikemas kini secara langsung. Serupa dengan penjana invois atau estimate.">
+<meta name="claude:search" content="Aplikasi comel berwarna pastel untuk membuat sebut harga (quotation) dan muat turun sebagai PDF. Pengguna memilih satu daripada tiga template berlainan fon, warna dan susun atur, memasukkan logo, maklumat syarikat, bil kepada dan senarai item dengan harga dan kuantiti. Jumlah dikira automatik dan pratonton kertas A4 dikemas kini secara langsung. Serupa dengan penjana invois atau estimate.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&family=Libre+Baskerville:wght@400;700&family=Source+Sans+3:wght@400;600&family=Plus+Jakarta+Sans:wght@400;500;700;800&family=Archivo:wght@400;500;700;900&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600&family=Nunito:wght@400;600;700;800&family=Libre+Baskerville:wght@400;700&family=Source+Sans+3:wght@400;600&family=Plus+Jakarta+Sans:wght@400;500;700;800&family=Archivo:wght@400;500;700;900&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
-/* VOICE  work: a business tool that must feel trustworthy and fast
-   IDEA   a print-shop counter: pick a letterhead, fill the order slip, the A4 sheet comes out
+/* VOICE  everyday, friendly: a small-business tool that feels soft and cheerful
+   IDEA   a stationery shop counter: pastel letterheads, a smiling receipt, the A4 sheet comes out
    PICTURE the live A4 quotation sheet itself, drawn large beside the form
-   COLOUR stone ground, black ink, brick accent; the sheets carry their own palettes
-   TYPE   Schibsted Grotesk for the app; each template has its own faces
+   COLOUR peach ground, plum ink, coral accent with mint and butter touches; sheets keep their own palettes
+   TYPE   Fredoka for headings, Nunito for text; each template has its own faces
    LAYOUT laptop: form column left, paper right (sticky); phone: form, then paper, sticky total bar */
-:root{color-scheme:light dark;--bg:light-dark(#e7e4df,#171513);--panel:light-dark(#ffffff,#211e1b);--ink:light-dark(#151312,#f1ede8);--mute:light-dark(#6b645c,#a59c92);--line:light-dark(#d4cfc8,#3a352f);--acc:#c8371e;--acc2:light-dark(#fbe3dd,#3d1f18);--field:light-dark(#fbfaf8,#191714)}
+:root{color-scheme:light dark;--bg:light-dark(#fff1ea,#211820);--panel:light-dark(#ffffff,#2d2129);--ink:light-dark(#3b2a33,#f8eaf0);--mute:light-dark(#8a7480,#bba5b1);--line:light-dark(#f3dcd6,#47353f);--acc:#ff6f91;--accd:light-dark(#e94f76,#ff8aa6);--acc2:light-dark(#ffe3ea,#4a2533);--mint:light-dark(#cdf3e6,#1f4a3d);--butter:light-dark(#fff0b8,#4d4320);--lav:light-dark(#e6defd,#3a3159);--field:light-dark(#fffaf7,#251c22);--sh:0 1px 0 light-dark(#f3dcd6,#0000),0 10px 30px light-dark(rgb(255 111 145/.12),rgb(0 0 0/.3))}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
-body{background:var(--bg);color:var(--ink);font:16px/1.5 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 "Nunito",system-ui,sans-serif;overflow-x:clip}
 button,input,textarea,select{font:inherit;color:inherit}
-.top{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;padding:14px max(3vw,16px);background:var(--ink);color:var(--bg)}
-.top h1{margin:0;font-size:20px;font-weight:800;letter-spacing:-.01em;margin-right:auto}
-.steps{display:flex;gap:6px}
-.steps button{border:0;background:transparent;color:inherit;opacity:.6;padding:8px 12px;border-radius:999px;cursor:pointer;min-height:40px;font-weight:600;font-size:14px}
-.steps button.on{opacity:1;background:color-mix(in srgb,var(--bg) 18%,transparent)}
-.steps b{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--acc);color:#fff;font-size:12px;margin-right:6px}
-.wrap{padding:clamp(20px,3vw,40px) max(3vw,16px);max-width:1480px;margin:0 auto}
-h2{font-size:clamp(28px,4vw,40px);line-height:1.05;letter-spacing:-.02em;margin:0 0 6px;font-weight:800}
-.lead{color:var(--mute);margin:0 0 24px;max-width:60ch}
-.tpls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
-.tpl{border:2px solid transparent;background:var(--panel);border-radius:14px;padding:14px;cursor:pointer;text-align:left;display:flex;flex-direction:column;gap:12px;transition:border-color .15s,transform .15s}
-.tpl:hover{transform:translateY(-2px)}
-.tpl:focus-visible,.btn:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+h1,h2,h3,.seg button,.steps button,.btn{font-family:"Fredoka","Nunito",sans-serif}
+.top{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin:14px max(3vw,16px) 0;padding:10px 12px 10px 14px;background:var(--panel);border-radius:999px;box-shadow:var(--sh)}
+.top h1{margin:0;font-size:21px;font-weight:600;margin-right:auto;display:flex;align-items:center;gap:10px}
+.top h1 svg{width:38px;height:38px;flex:none}
+.steps{display:flex;gap:4px;background:var(--bg);padding:4px;border-radius:999px}
+.steps button{border:0;background:transparent;color:var(--mute);padding:6px 14px 6px 6px;border-radius:999px;cursor:pointer;min-height:40px;font-weight:500;font-size:15px;display:flex;align-items:center;gap:8px}
+.steps button.on{background:var(--panel);color:var(--ink);box-shadow:0 2px 8px rgb(0 0 0/.06)}
+.steps b{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--acc2);color:var(--accd);font-size:14px}
+.steps .on b{background:var(--acc);color:#fff}
+.wrap{padding:clamp(20px,3vw,36px) max(3vw,16px);max-width:1480px;margin:0 auto}
+h2{font-size:clamp(30px,4vw,42px);line-height:1.05;margin:0 0 22px;font-weight:600}
+.tpls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.tpl{border:3px solid transparent;background:var(--panel);border-radius:26px;padding:14px 14px 18px;cursor:pointer;text-align:left;display:flex;flex-direction:column;gap:14px;box-shadow:var(--sh);transition:border-color .2s,transform .2s}
+.tpl:hover{transform:translateY(-4px) rotate(-.4deg)}
+@media(prefers-reduced-motion:reduce){.tpl,.tpl:hover{transition:none;transform:none}}
+.tpl:focus-visible,.btn:focus-visible,.ic:focus-visible,.logo:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 .tpl.on{border-color:var(--acc)}
-.mini{position:relative;height:400px;overflow:hidden;border-radius:6px;background:#fff;box-shadow:0 1px 0 var(--line),0 6px 18px rgb(0 0 0/.08)}
+.mini{position:relative;height:400px;overflow:hidden;border-radius:16px;background:#fff;border:1px solid var(--line)}
 .mini .sheet{position:absolute;top:0;left:0;transform-origin:0 0;pointer-events:none}
-.tpl h3{margin:0;font-size:20px;font-weight:700}
-.tpl p{margin:0;color:var(--mute);font-size:14px}
-.tpl .go{margin-top:auto;font-weight:700;color:var(--acc);font-size:15px}
+.tpl .nm{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:0 4px}
+.tpl h3{margin:0;font-size:21px;font-weight:600}
+.tpl .dot{width:30px;height:30px;border-radius:50%;flex:none;display:grid;place-items:center;color:#fff;font-weight:800;border:3px solid var(--panel);box-shadow:0 0 0 2px var(--line)}
+.tpl.on .dot{box-shadow:0 0 0 2px var(--acc)}
 .ed{display:grid;grid-template-columns:minmax(340px,440px) minmax(0,1fr);gap:28px;align-items:start}
 .form{display:flex;flex-direction:column;gap:16px}
-.card{background:var(--panel);border-radius:12px;padding:18px;border:1px solid var(--line)}
-.card>h3{margin:0 0 12px;font-size:17px;font-weight:700;display:flex;align-items:center;gap:8px}
-.card>h3 small{font-weight:500;color:var(--mute);font-size:13px;margin-left:auto}
-label{display:block;font-size:13px;font-weight:600;color:var(--mute);margin:10px 0 4px}
+.card{background:var(--panel);border-radius:24px;padding:20px;box-shadow:var(--sh)}
+.card>h3{margin:0 0 14px;font-size:19px;font-weight:600;display:flex;align-items:center;gap:10px}
+.card>h3 i{width:30px;height:30px;border-radius:10px;display:grid;place-items:center;font-style:normal;flex:none}
+.card>h3 i svg{width:17px;height:17px}
+label{display:block;font-size:14px;font-weight:700;color:var(--mute);margin:12px 0 5px 4px}
 label:first-of-type{margin-top:0}
-input,textarea,select{width:100%;font-size:16px;padding:9px 11px;border:1px solid var(--line);border-radius:8px;background:var(--field);min-height:44px}
-textarea{resize:vertical;min-height:64px;line-height:1.4}
+input,textarea,select{width:100%;font-size:16px;padding:10px 14px;border:2px solid var(--line);border-radius:14px;background:var(--field);min-height:46px;transition:border-color .15s}
+input:hover,textarea:hover,select:hover{border-color:color-mix(in srgb,var(--acc) 35%,var(--line))}
+textarea{resize:vertical;min-height:66px;line-height:1.4}
 .g2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 12px}
-.logo{display:flex;align-items:center;gap:14px;padding:12px;border:1.5px dashed var(--line);border-radius:10px;cursor:pointer;margin-bottom:12px}
-.logo.drag{border-color:var(--acc);background:var(--acc2)}
-.logo .th{width:72px;height:72px;border-radius:8px;background:var(--field);display:grid;place-items:center;overflow:hidden;flex:none;border:1px solid var(--line);color:var(--mute);font-size:12px;text-align:center}
+.logo{display:flex;align-items:center;gap:14px;padding:12px;border:2px dashed color-mix(in srgb,var(--acc) 45%,var(--line));border-radius:18px;cursor:pointer;margin-bottom:12px;background:var(--acc2)}
+.logo.drag{border-color:var(--acc);border-style:solid}
+.logo .th{width:72px;height:72px;border-radius:16px;background:var(--panel);display:grid;place-items:center;overflow:hidden;flex:none;color:var(--acc)}
+.logo .th svg{width:30px;height:30px}
 .logo img{max-width:100%;max-height:100%}
-.logo strong{display:block;font-size:15px}
-.logo span{font-size:13px;color:var(--mute)}
-.btn{border:1px solid var(--line);background:var(--panel);border-radius:8px;padding:8px 14px;min-height:44px;cursor:pointer;font-weight:600;font-size:15px}
-.btn:hover{border-color:var(--ink)}
-.btn.pri{background:var(--acc);border-color:var(--acc);color:#fff}
-.btn.pri:hover{filter:brightness(1.08)}
-.btn.sm{min-height:36px;padding:4px 10px;font-size:14px}
-.btn:disabled{opacity:.5;cursor:wait}
-.item{border:1px solid var(--line);border-radius:10px;padding:12px;margin-bottom:10px;background:var(--field)}
+.logo strong{display:block;font-size:16px;font-family:"Fredoka",sans-serif;font-weight:500}
+.logo span{font-size:14px;color:var(--mute)}
+.btn{border:2px solid var(--line);background:var(--panel);border-radius:999px;padding:8px 18px;min-height:46px;cursor:pointer;font-weight:500;font-size:16px;transition:transform .1s,border-color .15s}
+.btn:hover{border-color:var(--acc)}
+.btn:active{transform:scale(.97)}
+.btn.pri{background:var(--acc);border-color:var(--acc);color:#fff;box-shadow:0 4px 0 var(--accd)}
+.btn.pri:active{box-shadow:0 1px 0 var(--accd);transform:translateY(3px)}
+.btn.sm{min-height:36px;padding:4px 14px;font-size:14px}
+.btn:disabled{opacity:.6;cursor:wait}
+.add{width:100%;border-style:dashed;color:var(--accd)}
+.item{border-radius:18px;padding:12px;margin-bottom:10px;background:var(--field);border:2px solid var(--line)}
 .item .r1{display:flex;gap:8px;align-items:center;margin-bottom:8px}
-.item .n{flex:none;width:26px;height:26px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;font-size:12px;font-weight:700}
+.item .n{flex:none;width:30px;height:30px;border-radius:50%;background:var(--butter);display:grid;place-items:center;font-size:14px;font-weight:800}
 .item .r1 input{flex:1}
-.item textarea{min-height:44px;font-size:15px;margin-bottom:8px}
+.item textarea{min-height:46px;font-size:15px;margin-bottom:8px}
 .item .r2{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr) minmax(0,1.2fr);gap:8px;align-items:end}
-.item .r2 label{margin:0 0 4px}
-.item .amt{font-weight:700;text-align:right;padding:9px 0;white-space:nowrap;font-variant-numeric:tabular-nums}
+.item .r2 label{margin:0 0 4px 4px}
+.item .amt{font-weight:800;text-align:right;padding:10px 4px;white-space:nowrap;font-variant-numeric:tabular-nums}
 .item .acts{display:flex;gap:6px;justify-content:flex-end;margin-top:8px}
-.ic{border:1px solid var(--line);background:var(--panel);width:36px;height:36px;border-radius:8px;cursor:pointer;display:grid;place-items:center}
-.ic:hover{border-color:var(--ink)}
+.ic{border:0;background:var(--panel);width:36px;height:36px;border-radius:50%;cursor:pointer;display:grid;place-items:center;color:var(--mute)}
+.ic:hover{color:var(--ink);background:var(--lav)}
+.ic:disabled{opacity:.35;cursor:default;background:var(--panel)}
 .ic svg{width:16px;height:16px}
-.ic.del:hover{border-color:var(--acc);color:var(--acc)}
-.sum{display:grid;grid-template-columns:1fr auto;gap:4px 12px;font-variant-numeric:tabular-nums;margin-top:12px}
-.sum b{font-size:20px}
+.ic.del:hover{background:var(--acc2);color:var(--accd)}
+.sum{display:grid;grid-template-columns:1fr auto;gap:4px 12px;font-variant-numeric:tabular-nums;margin-top:16px;padding:14px 16px;border-radius:18px;background:var(--mint)}
+.sum b{font-size:21px;font-family:"Fredoka",sans-serif;font-weight:600}
 .side{position:sticky;top:16px;display:flex;flex-direction:column;gap:12px}
 .bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-.seg{display:flex;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:3px;gap:2px;margin-right:auto}
-.seg button{border:0;background:transparent;padding:6px 12px;border-radius:7px;cursor:pointer;font-weight:600;font-size:14px;min-height:36px}
-.seg button.on{background:var(--ink);color:var(--bg)}
-.pv{position:relative;overflow:hidden;border-radius:4px;box-shadow:0 2px 0 rgb(0 0 0/.06),0 14px 40px rgb(0 0 0/.14)}
+.seg{display:flex;background:var(--panel);border-radius:999px;padding:4px;gap:2px;margin-right:auto;box-shadow:var(--sh)}
+.seg button{border:0;background:transparent;padding:6px 16px;border-radius:999px;cursor:pointer;font-weight:500;font-size:15px;min-height:38px;color:var(--mute)}
+.seg button.on{background:var(--acc);color:#fff}
+.pv{position:relative;overflow:hidden;border-radius:10px;box-shadow:0 2px 0 rgb(0 0 0/.04),0 18px 44px light-dark(rgb(255 111 145/.2),rgb(0 0 0/.4))}
 .pv .sheet{position:absolute;top:0;left:0;transform-origin:0 0}
-.msg{font-size:14px;color:var(--mute);min-height:20px}
+.msg{font-size:15px;color:var(--mute);min-height:22px;padding-left:6px}
 .foot{display:none}
 .hide{display:none!important}
 @media(max-width:1000px){.ed{grid-template-columns:minmax(0,1fr)}.side{position:static}.tpls{grid-template-columns:minmax(0,1fr)}.mini{height:340px}
-.foot{display:flex;position:sticky;bottom:0;z-index:5;gap:12px;align-items:center;justify-content:space-between;padding:10px 16px;background:var(--ink);color:var(--bg)}
-.foot b{font-size:18px;white-space:nowrap}}
-@media(min-width:601px) and (max-width:1000px){.tpls{grid-template-columns:repeat(3,minmax(0,1fr))}.mini{height:260px}.tpl p{display:none}}
+.foot{display:flex;position:sticky;bottom:10px;z-index:5;gap:12px;align-items:center;justify-content:space-between;margin:0 12px 10px;padding:8px 8px 8px 20px;border-radius:999px;background:var(--ink);color:var(--bg)}
+.foot b{font-size:18px;white-space:nowrap;font-family:"Fredoka",sans-serif}}
+@media(min-width:601px) and (max-width:1000px){.tpls{grid-template-columns:repeat(3,minmax(0,1fr))}.mini{height:260px}}
+@media(max-width:600px){.top{border-radius:24px}.top h1{font-size:19px}}
 
 /* ---------- Quotation sheets (always paper white) ---------- */
 .sheet{width:794px;min-height:1123px;background:#fff;color:#1d1d1f;font-size:13px;line-height:1.45;color-scheme:light}
@@ -150,7 +161,7 @@ textarea{resize:vertical;min-height:64px;line-height:1.4}
 .t2 .meta div{display:flex;justify-content:space-between;padding:3px 0;font-size:12.5px}
 .t2 .meta dt{color:#4b5a55}
 .t2 .meta dd{margin:0;font-weight:700}
-.t2 table{margin:0 52px;width:calc(100% - 104px)}
+.t2 table{border-collapse:separate;border-spacing:0;margin:0 52px;width:calc(100% - 104px)}
 .t2 thead th{border:0;background:#12332c;color:#fff;font-size:10.5px;text-transform:uppercase;padding:11px 12px;text-align:left;font-weight:700}
 .t2 thead th:first-child{border-radius:8px 0 0 8px}
 .t2 thead th:last-child{border-radius:0 8px 8px 0}
@@ -206,16 +217,15 @@ textarea{resize:vertical;min-height:64px;line-height:1.4}
 </head>
 <body>
 <header class="top">
-  <h1>Penjana Sebut Harga</h1>
+  <h1><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="7" y="4" width="26" height="32" rx="7" fill="#ff6f91"/><path d="M7 30l4.3 4 4.4-4 4.3 4 4.3-4 4.4 4 4.3-4v4a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2z" fill="#e94f76"/><circle cx="15" cy="17" r="2" fill="#3b2a33"/><circle cx="25" cy="17" r="2" fill="#3b2a33"/><path d="M16.5 22.5q3.5 3 7 0" stroke="#3b2a33" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="12" cy="21.5" r="2" fill="#ffc2d1"/><circle cx="28" cy="21.5" r="2" fill="#ffc2d1"/></svg>Sebut Harga</h1>
   <nav class="steps" aria-label="Langkah">
-    <button id="s1" class="on"><b>1</b>Pilih template</button>
-    <button id="s2"><b>2</b>Isi butiran</button>
+    <button id="s1" class="on"><b>1</b>Template</button>
+    <button id="s2"><b>2</b>Butiran</button>
   </nav>
 </header>
 
 <main class="wrap" id="pg1">
-  <h2>Pilih template sebut harga</h2>
-  <p class="lead">Tiga gaya dengan fon, warna dan susun atur berlainan. Anda boleh tukar template bila-bila masa selepas ini; maklumat yang diisi kekal.</p>
+  <h2>Pilih template</h2>
   <div class="tpls" id="tpls"></div>
 </main>
 
@@ -223,59 +233,57 @@ textarea{resize:vertical;min-height:64px;line-height:1.4}
   <div class="ed">
     <form class="form" id="frm" autocomplete="off">
       <section class="card">
-        <h3>Syarikat anda</h3>
+        <h3><i style="background:var(--acc2);color:var(--accd)"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17V7l7-4 7 4v10M8 17v-5h4v5"/></svg></i>Syarikat</h3>
         <div class="logo" id="logoBox" role="button" tabindex="0" aria-label="Muat naik logo">
-          <div class="th" id="logoTh">Tiada logo</div>
-          <div><strong>Logo syarikat</strong><span id="logoHint">Klik atau seret fail imej ke sini (PNG, JPG, SVG)</span></div>
+          <div class="th" id="logoTh"></div>
+          <div><strong>Logo</strong><span id="logoHint">Klik atau seret imej</span></div>
         </div>
         <input type="file" id="logoIn" accept="image/*" hidden>
-        <button type="button" class="btn sm hide" id="logoDel" style="margin:-4px 0 12px">Buang logo</button>
-        <label for="coName">Nama syarikat</label><input id="coName" data-k="co.name">
+        <button type="button" class="btn sm hide" id="logoDel" style="margin:-4px 0 12px">Buang</button>
+        <label for="coName">Nama</label><input id="coName" data-k="co.name">
         <label for="coAddr">Alamat</label><textarea id="coAddr" data-k="co.addr" rows="3"></textarea>
         <div class="g2">
-          <div><label for="coReg">No. pendaftaran</label><input id="coReg" data-k="co.reg"></div>
-          <div><label for="coTel">No. telefon</label><input id="coTel" data-k="co.tel" inputmode="tel"></div>
+          <div><label for="coReg">No. daftar</label><input id="coReg" data-k="co.reg"></div>
+          <div><label for="coTel">Telefon</label><input id="coTel" data-k="co.tel" inputmode="tel"></div>
         </div>
-        <label for="coMail">E-mel (pilihan)</label><input id="coMail" data-k="co.mail" inputmode="email">
+        <label for="coMail">E-mel</label><input id="coMail" data-k="co.mail" inputmode="email">
       </section>
 
       <section class="card">
-        <h3>Bil kepada</h3>
-        <label for="bName">Nama pelanggan / syarikat</label><input id="bName" data-k="bill.name">
-        <label for="bAddr">Alamat (pilihan)</label><textarea id="bAddr" data-k="bill.addr" rows="2"></textarea>
+        <h3><i style="background:var(--mint);color:light-dark(#1f7a5c,#9fe6cc)"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="7" r="3.2"/><path d="M4 17c.8-3.3 3.2-5 6-5s5.2 1.7 6 5"/></svg></i>Bil kepada</h3>
+        <label for="bName">Nama</label><input id="bName" data-k="bill.name">
+        <label for="bAddr">Alamat</label><textarea id="bAddr" data-k="bill.addr" rows="2"></textarea>
       </section>
 
       <section class="card">
-        <h3>Butiran dokumen</h3>
+        <h3><i style="background:var(--lav);color:light-dark(#5b45b8,#c9bbff)"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="12" height="14" rx="2.5"/><path d="M7.5 8h5M7.5 11.5h3"/></svg></i>Dokumen</h3>
         <div class="g2">
-          <div><label for="dNo">No. sebut harga</label><input id="dNo" data-k="doc.no"></div>
-          <div><label for="dLang">Bahasa dokumen</label><select id="dLang" data-k="doc.lang"><option value="ms">Bahasa Melayu</option><option value="en">English</option></select></div>
+          <div><label for="dNo">No.</label><input id="dNo" data-k="doc.no"></div>
+          <div><label for="dLang">Bahasa</label><select id="dLang" data-k="doc.lang"><option value="ms">Bahasa Melayu</option><option value="en">English</option></select></div>
           <div><label for="dDate">Tarikh</label><input id="dDate" type="date" data-k="doc.date"></div>
-          <div><label for="dValid">Sah sehingga (pilihan)</label><input id="dValid" type="date" data-k="doc.valid"></div>
+          <div><label for="dValid">Sah sehingga</label><input id="dValid" type="date" data-k="doc.valid"></div>
         </div>
-        <label for="dTitle">Tajuk dokumen</label><input id="dTitle" data-k="doc.title" placeholder="Sebut Harga">
+        <label for="dTitle">Tajuk</label><input id="dTitle" data-k="doc.title" placeholder="Sebut Harga">
       </section>
 
       <section class="card">
-        <h3>Item <small id="itemCount"></small></h3>
+        <h3><i style="background:var(--butter);color:light-dark(#8a6a00,#ffe38a)"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h12M4 10h12M4 14h8"/></svg></i>Item</h3>
         <div id="items"></div>
-        <button type="button" class="btn" id="addItem" style="width:100%">+ Tambah item</button>
+        <button type="button" class="btn add" id="addItem">+ Tambah item</button>
         <div class="g2" style="margin-top:14px">
           <div><label for="disc">Diskaun (RM)</label><input id="disc" type="number" min="0" step="0.01" inputmode="decimal" data-k="disc" data-n="1"></div>
-          <div><label for="tax">Cukai / SST (%)</label><input id="tax" type="number" min="0" step="0.1" inputmode="decimal" data-k="tax" data-n="1"></div>
+          <div><label for="tax">SST (%)</label><input id="tax" type="number" min="0" step="0.1" inputmode="decimal" data-k="tax" data-n="1"></div>
         </div>
         <div class="sum" id="sum"></div>
       </section>
 
       <section class="card">
-        <h3>Catatan &amp; terma</h3>
-        <label for="notes">Dipaparkan di bawah jumlah (pilihan)</label>
+        <h3><i style="background:var(--acc2);color:var(--accd)"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 15l1-3.5L13.5 4a1.6 1.6 0 0 1 2.5 2.5L8.5 14z"/></svg></i><label for="notes" style="all:unset">Catatan</label></h3>
         <textarea id="notes" data-k="notes" rows="3"></textarea>
       </section>
 
       <div class="bar">
-        <button type="button" class="btn" id="newQ">Sebut harga baru</button>
-        <button type="button" class="btn" id="sample">Isi data contoh</button>
+        <button type="button" class="btn" id="newQ">+ Sebut harga baru</button>
       </div>
     </form>
 
@@ -290,7 +298,7 @@ textarea{resize:vertical;min-height:64px;line-height:1.4}
     </aside>
   </div>
 </main>
-<div class="foot hide" id="foot"><span>Jumlah <b id="footTot"></b></span><button class="btn pri" id="pdfBtn2" type="button">Muat turun PDF</button></div>
+<div class="foot hide" id="foot"><b id="footTot"></b><button class="btn pri" id="pdfBtn2" type="button">PDF</button></div>
 <div id="printArea"></div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
@@ -300,9 +308,9 @@ textarea{resize:vertical;min-height:64px;line-height:1.4}
 const KEY='sebutharga.v1';
 const $=id=>document.getElementById(id);
 const TPL=[
-  {id:'t1',name:'Klasik',desc:'Tajuk serif, maklumat di kiri atas, kotak bil biru lembut. Gaya estimate tradisional.'},
-  {id:'t2',name:'Moden',desc:'Jalur hijau zamrud di atas dengan logo, baris berjalur dan jumlah dalam blok berwarna.'},
-  {id:'t3',name:'Korporat',desc:'Tajuk besar merah marun, syarikat di kanan, garis halus dan nombor monospace.'}
+  {id:'t1',name:'Klasik',c:'#8fa6cc'},
+  {id:'t2',name:'Moden',c:'#0f5c4d'},
+  {id:'t3',name:'Korporat',c:'#7a1e2c'}
 ];
 const L={
   ms:{title:'Sebut Harga',no:'No. Sebut Harga',date:'Tarikh',valid:'Sah Sehingga',bill:'Bil Kepada',item:'Item',price:'Harga',qty:'Kuantiti',amt:'Jumlah',sub:'Jumlah Kecil',disc:'Diskaun',tax:'Cukai',grand:'Jumlah Keseluruhan',reg:'No. Pendaftaran',tel:'Tel',mail:'E-mel',notes:'Catatan',none:'Tiada item lagi'},
@@ -374,7 +382,7 @@ function fit(box,fixedH){
 
 /* ---------- page 1: templates ---------- */
 function renderTpls(){
-  $('tpls').innerHTML=TPL.map(t=>`<button type="button" class="tpl${S.tpl===t.id?' on':''}" data-t="${t.id}"><div class="mini">${docHTML(S,t.id)}</div><h3>${t.name}</h3><p>${t.desc}</p><span class="go">Guna template ${t.name} →</span></button>`).join('');
+  $('tpls').innerHTML=TPL.map(t=>`<button type="button" class="tpl${S.tpl===t.id?' on':''}" data-t="${t.id}"><div class="mini">${docHTML(S,t.id)}</div><div class="nm"><h3>${t.name}</h3><span class="dot" style="background:${t.c}">${S.tpl===t.id?'✓':''}</span></div></button>`).join('');
   document.querySelectorAll('.mini').forEach(m=>fit(m,true));
 }
 $('tpls').addEventListener('click',e=>{const b=e.target.closest('.tpl');if(!b)return;S.tpl=b.dataset.t;save();go(2)});
@@ -398,13 +406,12 @@ const IC={up:'<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-
 function renderItems(){
   $('items').innerHTML=S.items.map((it,i)=>`<div class="item" data-i="${i}">
     <div class="r1"><span class="n">${i+1}</span><input data-f="name" id="it${i}n" value="${esc(it.name)}" placeholder="Nama item" aria-label="Nama item ${i+1}"></div>
-    <textarea data-f="desc" id="it${i}d" rows="1" placeholder="Butiran tambahan (pilihan), cth: Termasuk karpet" aria-label="Butiran item ${i+1}">${esc(it.desc)}</textarea>
+    <textarea data-f="desc" id="it${i}d" rows="1" placeholder="Butiran" aria-label="Butiran item ${i+1}">${esc(it.desc)}</textarea>
     <div class="r2"><div><label for="it${i}p">Harga (RM)</label><input data-f="price" id="it${i}p" type="number" min="0" step="0.01" inputmode="decimal" value="${esc(it.price)}"></div>
     <div><label for="it${i}q">Kuantiti</label><input data-f="qty" id="it${i}q" type="number" min="0" step="1" inputmode="decimal" value="${esc(it.qty)}"></div>
     <div><label>Jumlah</label><div class="amt">${rm(num(it.price)*num(it.qty))}</div></div></div>
     <div class="acts"><button type="button" class="ic" data-a="up" aria-label="Naik" ${i?'':'disabled'}>${IC.up}</button><button type="button" class="ic" data-a="dn" aria-label="Turun" ${i<S.items.length-1?'':'disabled'}>${IC.dn}</button><button type="button" class="ic" data-a="cp" aria-label="Salin item">${IC.cp}</button><button type="button" class="ic del" data-a="del" aria-label="Padam item">${IC.del}</button></div>
   </div>`).join('');
-  $('itemCount').textContent=S.items.length+' item';
 }
 let undoItem=null;
 $('items').addEventListener('click',e=>{
@@ -413,7 +420,7 @@ $('items').addEventListener('click',e=>{
   if(a==='up'&&i>0)[its[i-1],its[i]]=[its[i],its[i-1]];
   if(a==='dn'&&i<its.length-1)[its[i+1],its[i]]=[its[i],its[i+1]];
   if(a==='cp')its.splice(i+1,0,{...its[i]});
-  if(a==='del'){undoItem={i,it:its[i]};its.splice(i,1);note(`Item "${undoItem.it.name||'tanpa nama'}" dipadam.`,'Batal',()=>{S.items.splice(undoItem.i,0,undoItem.it);renderItems();changed()})}
+  if(a==='del'){undoItem={i,it:its[i]};its.splice(i,1);note('Item dipadam.','Batal',()=>{S.items.splice(undoItem.i,0,undoItem.it);renderItems();changed()})}
   renderItems();changed();
 });
 $('addItem').addEventListener('click',()=>{S.items.push({name:'',desc:'',price:'',qty:1});renderItems();changed();$('it'+(S.items.length-1)+'n').focus()});
@@ -432,7 +439,7 @@ const pvObs=new ResizeObserver(()=>fit($('pv')));pvObs.observe($('pv'));
 const miniObs=new ResizeObserver(()=>document.querySelectorAll('.mini').forEach(m=>fit(m,true)));miniObs.observe($('tpls'));
 
 let st=0;
-function save(){clearTimeout(st);st=setTimeout(()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){note('Tidak dapat menyimpan draf dalam pelayar ini (mungkin logo terlalu besar).')}},300)}
+function save(){clearTimeout(st);st=setTimeout(()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){note('Draf tidak dapat disimpan.')}},300)}
 function changed(){renderSum();renderPv();save()}
 
 let nt=0;
@@ -444,9 +451,9 @@ function note(txt,act,fn){
 
 /* ---------- logo ---------- */
 function showLogo(){
-  $('logoTh').innerHTML=S.logo?`<img src="${esc(S.logo)}" alt="Logo">`:'Tiada logo';
+  $('logoTh').innerHTML=S.logo?`<img src="${esc(S.logo)}" alt="Logo">`:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="4"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 9"/></svg>';
   $('logoDel').classList.toggle('hide',!S.logo);
-  $('logoHint').textContent=S.logo?'Klik untuk tukar logo':'Klik atau seret fail imej ke sini (PNG, JPG, SVG)';
+  $('logoHint').textContent=S.logo?'Klik untuk tukar':'Klik atau seret imej';
 }
 function readLogo(f){
   if(!f||!/^image\//.test(f.type)){note('Sila pilih fail imej.');return}
@@ -481,16 +488,15 @@ $('newQ').addEventListener('click',()=>{
   const n=parseInt(S.doc.no,10);
   S.bill={name:'',addr:''};S.items=[{name:'',desc:'',price:'',qty:1}];S.disc=0;S.tax=0;
   S.doc.no=isFinite(n)?String(n+1):'';S.doc.date=today();S.doc.valid=addDays(today(),30);
-  loadAll();note('Sebut harga baru dimulakan. Maklumat syarikat dan logo dikekalkan.','Batal',()=>{S=prev;loadAll()});
+  loadAll();note('Sebut harga baru.','Batal',()=>{S=prev;loadAll()});
 });
-$('sample').addEventListener('click',()=>{prev=JSON.parse(JSON.stringify(S));const lg=S.logo,tp=S.tpl;S=SAMPLE();S.logo=lg;S.tpl=tp;loadAll();note('Data contoh dimasukkan.','Batal',()=>{S=prev;loadAll()})});
 
 /* ---------- PDF ---------- */
 let dl=null;
 if(window.claude?.use){window.claude.use('downloads').then(d=>{dl=d}).catch(()=>{})}
 const inFrame=(()=>{try{return window.self!==window.top}catch(e){return true}})();
 if(inFrame)$('printBtn').classList.add('hide');
-$('printBtn').addEventListener('click',()=>{$('printArea').innerHTML=docHTML(S);try{window.print()}catch(e){note('Cetakan tidak dibenarkan di sini; guna Muat turun PDF.')}});
+$('printBtn').addEventListener('click',()=>{$('printArea').innerHTML=docHTML(S);try{window.print()}catch(e){note('Cetak tidak dibenarkan di sini.')}});
 
 async function makePDF(){
   if(!window.html2canvas||!window.jspdf)throw new Error('lib');
@@ -529,15 +535,15 @@ async function makePDF(){
   }finally{host.remove()}
 }
 async function download(btn){
-  const b1=$('pdfBtn'),b2=$('pdfBtn2');b1.disabled=b2.disabled=true;const old=b1.textContent;b1.textContent='Menjana PDF…';
+  const b1=$('pdfBtn'),b2=$('pdfBtn2');b1.disabled=b2.disabled=true;const old=b1.textContent;b1.textContent='Sekejap…';
   try{
     const pdf=await makePDF();
     const fn=('Sebut-Harga-'+(S.doc.no||'baru')+'-'+(S.bill.name||'').trim()).replace(/[^\w\- ]+/g,'').trim().replace(/\s+/g,'-').replace(/-+$/,'')+'.pdf';
     if(dl){
-      try{await dl.save({filename:fn,data:pdf.output('blob')});note('PDF disimpan: '+fn)}
+      try{await dl.save({filename:fn,data:pdf.output('blob')});note('PDF disimpan.')}
       catch(e){note(e?.code==='declined'?'Muat turun dibatalkan.':'PDF tidak dapat disimpan di paparan ini ('+(e?.code||'ralat')+').')}
-    }else{pdf.save(fn);note('PDF dimuat turun: '+fn)}
-  }catch(e){note('PDF gagal dijana. Pastikan sambungan internet ada untuk memuatkan pustaka PDF.')}
+    }else{pdf.save(fn);note('PDF dimuat turun.')}
+  }catch(e){note('PDF gagal dijana. Semak sambungan internet.')}
   finally{b1.disabled=b2.disabled=false;b1.textContent=old}
 }
 $('pdfBtn').addEventListener('click',download);
